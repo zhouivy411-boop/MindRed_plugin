@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>XHS Tag Logs</title>
+    <link rel="stylesheet" href="./logs.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <h1>可见队列日志</h1>
+          <p>查看当前页面可见帖子队列和后台记录。</p>
+        </div>
+        <div class="actions">
+          <button id="refresh" type="button">刷新</button>
+          <button id="clear" type="button">清空</button>
+        </div>
+      </header>
+
+      <section class="summary">
+        <div class="card">
+          <span class="label">总条数</span>
+          <strong id="total-count">0</strong>
+        </div>
+        <div class="card">
+          <span class="label">最近状态</span>
+          <strong id="latest-status">-</strong>
+        </div>
+      </section>
+
+      <section class="summary">
+        <div class="card queue-card">
+          <span class="label">当前页</span>
+          <strong id="current-page">-</strong>
+          <div class="subtle" id="current-page-meta">-</div>
+        </div>
+        <div class="card queue-card">
+          <span class="label">当前可见队列</span>
+          <strong id="current-queue-count">0</strong>
+          <div class="subtle" id="current-queue-reason">-</div>
+        </div>
+      </section>
+
+      <section class="queue-panel">
+        <div class="panel-title">可见帖子标识符队列</div>
+        <div id="queue-list" class="queue-list"></div>
+      </section>
+
+      <section>
+        <div id="log-list" class="log-list"></div>
+      </section>
+    </main>
+    <script src="./logs.js"></script>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "XHS Tag Extension",
+  "version": "0.1.0",
+  "description": "Analyze Xiaohongshu posts and overlay structured tags on the feed.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://www.xiaohongshu.com/*",
+    "http://127.0.0.1:60000/*",
+    "http://localhost:60000/*"
+  ],
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "action": {
+    "default_title": "XHS Tag Extension",
+    "default_popup": "logs/logs.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.xiaohongshu.com/*"],
+      "js": [
+        "utils/logger.js",
+        "utils/debounce.js",
+        "core/tagger.js",
+        "content/extractor.js",
+        "content/content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
